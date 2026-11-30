@@ -1,0 +1,126 @@
+import { useState } from 'react';
+import './FeedbackForm.css';
+
+const initialForm = {
+  name: '',
+  email: '',
+  feedback: ''
+};
+
+function FeedbackForm() {
+  const [formData, setFormData] = useState(initialForm);
+
+  const [status, setStatus] = useState({
+    type: '',
+    message: ''
+  });
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value
+    }));
+
+    setStatus({
+      type: '',
+      message: ''
+    });
+  };
+
+  const handleSubmit = (event) => {
+  event.preventDefault();
+
+  const cleaned = {
+    name: formData.name.trim(),
+    email: formData.email.trim(),
+    feedback: formData.feedback.trim()
+  };
+
+  if (!cleaned.name || !cleaned.email || !cleaned.feedback) {
+    setStatus({
+      type: 'error',
+      message: 'Complete all fields.'
+    });
+
+    return;
+  }
+
+  const summary =
+    `Name: ${cleaned.name}\n` +
+    `Email: ${cleaned.email}\n` +
+    `Feedback: ${cleaned.feedback}`;
+
+  const confirmed = window.confirm(
+    `Please confirm your details:\n\n${summary}`
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  console.log('Demo feedback:', cleaned);
+
+  setFormData(initialForm);
+
+  setStatus({
+    type: 'success',
+    message: 'Thank you! This demo did not send or save your feedback.'
+  });
+};
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <h1>We'd Love to Hear From You!</h1>
+
+      <label htmlFor="name">Your Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        value={formData.name}
+        onChange={handleChange}
+        required
+      />
+
+      <br /><br />
+
+      <label htmlFor="email">Your Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        value={formData.email}
+        onChange={handleChange}
+        required
+      />
+
+      <br /><br />
+
+      <label htmlFor="feedback">Your Feedback</label>
+      <textarea
+        id="feedback"
+        name="feedback"
+        value={formData.feedback}
+        onChange={handleChange}
+        rows="5"
+        required
+      />
+
+      <br /><br />
+      <button type="submit">
+  Submit Feedback
+</button>
+
+{status.message && (
+  <p className={status.type}>
+    {status.message}
+  </p>
+)}
+
+    </form>
+  );
+}
+
+export default FeedbackForm;

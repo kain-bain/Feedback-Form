@@ -29,46 +29,48 @@ function FeedbackForm() {
     });
   };
 
-  const handleSubmit = (event) => {
-  event.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-  const cleaned = {
-    name: formData.name.trim(),
-    email: formData.email.trim(),
-    feedback: formData.feedback.trim()
+    const cleaned = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      feedback: formData.feedback.trim()
+    };
+
+    if (!cleaned.name || !cleaned.email || !cleaned.feedback) {
+      setStatus({
+        type: 'error',
+        message: 'Complete all fields.'
+      });
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(cleaned)
+      });
+
+      if (!response.ok) {
+        throw new Error('The feedback could not be submitted.');
+      }
+
+      setFormData(initialForm);
+      setStatus({
+        type: 'success',
+        message: 'Thank you! Your feedback was submitted.'
+      });
+    } catch (error) {
+      setStatus({
+        type: 'error',
+        message: error.message
+      });
+    }
   };
-
-  if (!cleaned.name || !cleaned.email || !cleaned.feedback) {
-    setStatus({
-      type: 'error',
-      message: 'Complete all fields.'
-    });
-
-    return;
-  }
-
-  const summary =
-    `Name: ${cleaned.name}\n` +
-    `Email: ${cleaned.email}\n` +
-    `Feedback: ${cleaned.feedback}`;
-
-  const confirmed = window.confirm(
-    `Please confirm your details:\n\n${summary}`
-  );
-
-  if (!confirmed) {
-    return;
-  }
-
-  console.log('Demo feedback:', cleaned);
-
-  setFormData(initialForm);
-
-  setStatus({
-    type: 'success',
-    message: 'Thank you! This demo did not send or save your feedback.'
-  });
-};
 
   return (
     <form onSubmit={handleSubmit}>

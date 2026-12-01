@@ -1,0 +1,64 @@
+.admin-page {
+  width: 100%;
+  max-width: 760px;
+  margin: 40px auto;
+  box-sizing: border-box;
+  padding: 24px;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.admin-header button {
+  width: auto;
+}
+
+.feedback-list {
+  display: grid;
+  gap: 16px;
+}
+
+.feedback-card,
+.feedback-editor {
+  box-sizing: border-box;
+}
+
+.feedback-card {
+  border: 1px solid #ecb4c6;
+  border-radius: 12px;
+  background: white;
+  padding: 20px;
+}
+
+.feedback-card h2,
+.feedback-card p {
+  margin-top: 0;
+}
+
+.feedback-editor {
+  display: grid;
+  gap: 12px;
+}
+
+.feedback-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.feedback-actions button {
+  width: auto;
+}
+
+.admin-error {
+  color: red;
+}

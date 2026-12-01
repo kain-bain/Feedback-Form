@@ -17,9 +17,12 @@ form {
 
 h1 {
   text-align: center;
-  margin-bottom: 20px;
+  margin: 0 0 24px;
   color: #28262a;
-
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
 }
 
 label {
@@ -74,5 +77,9 @@ button:hover {
 @media (max-width: 600px) {
   form {
     padding: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
   }
 }

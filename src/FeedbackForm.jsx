@@ -46,6 +46,14 @@ function FeedbackForm() {
       return;
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned.email)) {
+      setStatus({
+        type: 'error',
+        message: 'Enter a valid email address.'
+      });
+      return;
+    }
+
     try {
       const response = await fetch('/api/feedback', {
         method: 'POST',
@@ -116,7 +124,7 @@ function FeedbackForm() {
 </button>
 
 {status.message && (
-  <p className={status.type}>
+  <p className={status.type} role={status.type === 'error' ? 'alert' : 'status'}>
     {status.message}
   </p>
 )}
